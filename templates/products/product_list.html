@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Products</h2>
+{% if products %}
+    <ul class="product-grid">
+        {% for product in products %}
+            <li>
+                <h3><a href="{% url 'products:detail' slug=product.slug %}">{{ product.name }}</a></h3>
+                <p class="price">£{{ product.price }}</p>
+                <p>{{ product.description|truncatewords:20 }}</p>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No products yet. Add some in the Django admin.</p>
+{% endif %}
+{% endblock %}
